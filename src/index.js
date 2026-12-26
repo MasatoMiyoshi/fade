@@ -15,8 +15,8 @@ export function fadeIn(elem, options) {
 
   utils.remove(elem);
 
-  let opacity = computedStyle(elem, 'opacity');
-  opacity = (opacity === undefined) ? 1 : parseFloat(opacity);
+  const opacity = getOpacity(elem);
+
   if (elem.style.opacity === '') {
     elem.style.opacity = 0;
   }
@@ -67,6 +67,7 @@ export function fadeOut(elem, options) {
   });
 }
 
-function computedStyle(elem, property) {
-  return document.defaultView.getComputedStyle(elem).getPropertyValue(property);
+function getOpacity(elem) {
+  const opacity = document.defaultView.getComputedStyle(elem).getPropertyValue('opacity');
+  return opacity === undefined ? 1 : parseFloat(opacity);
 }
