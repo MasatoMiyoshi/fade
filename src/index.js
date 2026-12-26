@@ -22,7 +22,7 @@ export function fadeIn(elem, options) {
   }
 
   animate(elem, {
-    opacity: opacity,
+    opacity,
     duration: settings.duration,
     ease: settings.ease,
     onBegin() {
