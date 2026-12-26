@@ -25,13 +25,13 @@ export function fadeIn(elem, options) {
     opacity: opacity,
     duration: settings.duration,
     ease: settings.ease,
-    onBegin: function(a) {
+    onBegin() {
       elem.style.display = '';
       if (settings.beginFunc !== undefined) {
         settings.beginFunc();
       }
     },
-    onComplete: function(a) {
+    onComplete() {
       elem.style.opacity = null;
       if (settings.completeFunc !== undefined) {
         settings.completeFunc();
@@ -52,12 +52,12 @@ export function fadeOut(elem, options) {
     opacity: 0,
     duration: settings.duration,
     ease: settings.ease,
-    onBegin: function(a) {
+    onBegin() {
       if (settings.beginFunc !== undefined) {
         settings.beginFunc();
       }
     },
-    onComplete: function(a) {
+    onComplete() {
       elem.style.opacity = null;
       elem.style.display = 'none';
       if (settings.completeFunc !== undefined) {
