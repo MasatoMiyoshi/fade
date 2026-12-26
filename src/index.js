@@ -1,7 +1,14 @@
 import { animate, utils } from 'animejs';
 
+const DEFAULT_OPTIONS = {
+  duration: 400,
+  ease: 'linear',
+  beginFunc: undefined,
+  completeFunc: undefined
+};
+
 export function fadeIn(elem, options) {
-  options = Object.assign(defaultOptions(), options);
+  options = Object.assign({}, DEFAULT_OPTIONS, options);
   utils.remove(elem);
 
   let opacity = computedStyle(elem, 'opacity');
@@ -30,7 +37,7 @@ export function fadeIn(elem, options) {
 }
 
 export function fadeOut(elem, options) {
-  options = Object.assign(defaultOptions(), options);
+  options = Object.assign({}, DEFAULT_OPTIONS, options);
   utils.remove(elem);
 
   animate(elem, {
@@ -50,15 +57,6 @@ export function fadeOut(elem, options) {
       }
     }
   });
-}
-
-function defaultOptions() {
-  return {
-    duration: 400,
-    ease: 'linear',
-    beginFunc: undefined,
-    completeFunc: undefined
-  };
 }
 
 function computedStyle(elem, property) {
