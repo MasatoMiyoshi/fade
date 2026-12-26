@@ -8,7 +8,11 @@ const DEFAULT_OPTIONS = {
 };
 
 export function fadeIn(elem, options) {
-  options = Object.assign({}, DEFAULT_OPTIONS, options);
+  const settings = {
+    ...DEFAULT_OPTIONS,
+    ...options
+  };
+
   utils.remove(elem);
 
   let opacity = computedStyle(elem, 'opacity');
@@ -19,41 +23,45 @@ export function fadeIn(elem, options) {
 
   animate(elem, {
     opacity: opacity,
-    duration: options.duration,
-    ease: options.ease,
+    duration: settings.duration,
+    ease: settings.ease,
     onBegin: function(a) {
       elem.style.display = '';
-      if (options.beginFunc !== undefined) {
-        options.beginFunc();
+      if (settings.beginFunc !== undefined) {
+        settings.beginFunc();
       }
     },
     onComplete: function(a) {
       elem.style.opacity = null;
-      if (options.completeFunc !== undefined) {
-        options.completeFunc();
+      if (settings.completeFunc !== undefined) {
+        settings.completeFunc();
       }
     }
   });
 }
 
 export function fadeOut(elem, options) {
-  options = Object.assign({}, DEFAULT_OPTIONS, options);
+  const settings = {
+    ...DEFAULT_OPTIONS,
+    ...options
+  };
+
   utils.remove(elem);
 
   animate(elem, {
     opacity: 0,
-    duration: options.duration,
-    ease: options.ease,
+    duration: settings.duration,
+    ease: settings.ease,
     onBegin: function(a) {
-      if (options.beginFunc !== undefined) {
-        options.beginFunc();
+      if (settings.beginFunc !== undefined) {
+        settings.beginFunc();
       }
     },
     onComplete: function(a) {
       elem.style.opacity = null;
       elem.style.display = 'none';
-      if (options.completeFunc !== undefined) {
-        options.completeFunc();
+      if (settings.completeFunc !== undefined) {
+        settings.completeFunc();
       }
     }
   });
