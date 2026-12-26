@@ -6,7 +6,7 @@ export function fadeIn(elem, options) {
 
   let opacity = computedStyle(elem, 'opacity');
   opacity = (opacity === undefined) ? 1 : parseFloat(opacity);
-  if (elem.style.opacity == '') {
+  if (elem.style.opacity === '') {
     elem.style.opacity = 0;
   }
 
